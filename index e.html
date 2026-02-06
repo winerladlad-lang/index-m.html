@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-Learning Pro</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6f8;
+}
+
+/* Header */
+header{
+  background:#2b7cff;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+/* Login */
+#loginBox{
+  width:300px;
+  margin:80px auto;
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+input{
+  width:90%;
+  padding:10px;
+  margin:10px 0;
+}
+
+/* Courses */
+.courses{
+  display:none;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:40px;
+}
+
+.course{
+  background:white;
+  width:250px;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+button{
+  background:#2b7cff;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  margin-top:10px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+button:hover{ background:#1a5ed9; }
+
+/* Video */
+#videoSection{
+  display:none;
+  text-align:center;
+  padding:40px;
+}
+
+video{
+  width:70%;
+  border-radius:10px;
+}
+
+/* Payment */
+#paymentSection{
+  display:none;
+  text-align:center;
+  padding:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My E-Learning Platform</h1>
+</header>
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <h2>Login / Signup</h2>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="signup()">Signup</button>
+  <button onclick="login()">Login</button>
+
+  <p id="msg"></p>
+</div>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+
+  <div class="course">
+    <h2>Free Nursing Course</h2>
+    <button onclick="playVideo()">Start Learning</button>
+  </div>
+
+  <div class="course">
+    <h2>Paid Pharmacology</h2>
+    <button onclick="buyCourse()">Unlock Course</button>
+  </div>
+
+</section>
+
+<!-- VIDEO -->
+<section id="videoSection">
+  <h2>Video Lesson</h2>
+
+  <video controls>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+  </video>
+
+  <br><br>
+  <button onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- PAYMENT -->
+<section id="paymentSection">
+  <h2>Payment Page</h2>
+  <p>Course Price: $10</p>
+
+  <button onclick="payNow()">Pay Now</button>
+</section>
+
+<script>
+
+/* SIGNUP */
+function signup(){
+  let email=document.getElementById("email").value;
+  let pass=document.getElementById("password").value;
+
+  localStorage.setItem("userEmail",email);
+  localStorage.setItem("userPass",pass);
+
+  document.getElementById("msg").innerText="Signup successful ✅";
+}
+
+/* LOGIN */
+function login(){
+  let email=document.getElementById("email").value;
+  let pass=document.getElementById("password").value;
+
+  if(email===localStorage.getItem("userEmail") &&
+     pass===localStorage.getItem("userPass")){
+
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("courses").style.display="flex";
+
+  }else{
+    document.getElementById("msg").innerText="Wrong login ❌";
+  }
+}
+
+/* VIDEO */
+function playVideo(){
+  document.getElementById("courses").style.display="none";
+  document.getElementById("videoSection").style.display="block";
+}
+
+function goBack(){
+  document.getElementById("videoSection").style.display="none";
+  document.getElementById("courses").style.display="flex";
+}
+
+/* PAYMENT */
+function buyCourse(){
+  document.getElementById("courses").style.display="none";
+  document.getElementById("paymentSection").style.display="block";
+}
+
+function payNow(){
+  alert("Payment Successful ✅ Course Unlocked");
+
+  document.getElementById("paymentSection").style.display="none";
+  document.getElementById("videoSection").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
